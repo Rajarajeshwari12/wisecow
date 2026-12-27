@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: wisecow
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: wisecow
+  template:
+    metadata:
+      labels:
+        app: wisecow
+    spec:
+      containers:
+        - name: wisecow
+          image: ghcr.io/rajarajeshwari12/wisecow:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 4499
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: wisecow
+spec:
+  selector:
+    app: wisecow
+  ports:
+    - port: 80
+      targetPort: 4499
