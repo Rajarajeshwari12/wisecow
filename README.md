@@ -26,3 +26,26 @@ Deploy the wisecow application as a k8s app
 1. Github repo containing the app with corresponding dockerfile, k8s manifest, any other artifacts needed.
 2. Github repo with corresponding github action.
 3. Github repo should be kept private and the access should be enabled for following github IDs: nyrahul
+
+---
+
+## Assessment Solution
+
+### Files
+- `Dockerfile`: container image for Wisecow
+- `k8s/`: Deployment, Service and TLS Ingress
+- `.github/workflows/ci-cd.yaml`: builds, pushes to GHCR and deploys
+- `scripts/health_monitor.sh`: system health monitor
+- `scripts/app_checker.sh`: application health checker
+
+### Setup (k3d)
+    k3d cluster create wisecow -p "8443:443@loadbalancer"
+    openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout /tmp/tls.key -out /tmp/tls.crt -subj "/CN=localhost" -addext "subjectAltName=DNS:localhost"
+    kubectl create secret tls wisecow-tls --cert=/tmp/tls.crt --key=/tmp/tls.key
+
+The pipeline deploys through a self-hosted runner on the machine running the cluster.
+
+### Test
+    curl -k https://localhost:8443
+    ./scripts/health_monitor.sh
+    ./scripts/app_checker.sh
