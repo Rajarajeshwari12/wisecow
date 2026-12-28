@@ -49,3 +49,6 @@ The pipeline deploys through a self-hosted runner on the machine running the clu
     curl -k https://localhost:8443
     ./scripts/health_monitor.sh
     ./scripts/app_checker.sh
+
+### Deploy
+    kubectl apply -f k8s/

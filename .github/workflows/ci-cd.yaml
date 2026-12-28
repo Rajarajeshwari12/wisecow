@@ -15,6 +15,7 @@ jobs:
       - run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
       - run: docker build -t $IMAGE:${{ github.sha }} .
       - run: docker push $IMAGE:${{ github.sha }}
+      - run: docker tag $IMAGE:${{ github.sha }} $IMAGE:latest && docker push $IMAGE:latest
   deploy:
     needs: build
     runs-on: self-hosted
